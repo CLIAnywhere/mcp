@@ -1,0 +1,46 @@
+{
+  "name": "clianywhere-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that runs commands on your CLIAnywhere devices from any MCP client",
+  "license": "BUSL-1.1",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "clianywhere",
+    "remote-execution"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clianywhere/mcp.git"
+  },
+  "homepage": "https://github.com/clianywhere/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/clianywhere/mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "clianywhere-mcp": "bin/clianywhere-mcp.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test \"dist-test/**/*.test.js\"",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@noble/curves": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
