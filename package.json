@@ -1,6 +1,6 @@
 {
   "name": "clianywhere-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server that runs commands on your CLIAnywhere devices from any MCP client",
   "license": "BUSL-1.1",
   "keywords": [
