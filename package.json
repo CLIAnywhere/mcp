@@ -17,6 +17,10 @@
   "bugs": {
     "url": "https://github.com/CLIAnywhere/mcp/issues"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "bin": {
     "clianywhere-mcp": "bin/clianywhere-mcp.js"

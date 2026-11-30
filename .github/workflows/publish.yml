@@ -1,0 +1,41 @@
+name: Publish to npm
+
+# Runs when a version tag (v1.2.3) is pushed.
+#
+# First release: authenticates with the NPM_TOKEN repository secret, because a
+# trusted publisher can only be configured once the package exists on npm.
+# Once that is done this step switches to Trusted Publishing (OIDC) and the
+# secret is removed.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # the OIDC token npm verifies
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: The tag must match the version in package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VER" ]; then
+            echo "tag v$TAG does not match the package version $VER" >&2
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Publish
+        run: npm publish --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
