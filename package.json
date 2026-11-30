@@ -11,11 +11,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/clianywhere/mcp.git"
+    "url": "git+https://github.com/CLIAnywhere/mcp.git"
   },
-  "homepage": "https://github.com/clianywhere/mcp#readme",
+  "homepage": "https://github.com/CLIAnywhere/mcp#readme",
   "bugs": {
-    "url": "https://github.com/clianywhere/mcp/issues"
+    "url": "https://github.com/CLIAnywhere/mcp/issues"
   },
   "type": "module",
   "bin": {
