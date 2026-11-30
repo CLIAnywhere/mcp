@@ -1,6 +1,6 @@
 {
   "name": "clianywhere-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server that runs commands on your CLIAnywhere devices from any MCP client",
   "license": "BUSL-1.1",
   "keywords": [
@@ -18,8 +18,7 @@
     "url": "https://github.com/CLIAnywhere/mcp/issues"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "type": "module",
   "bin": {
