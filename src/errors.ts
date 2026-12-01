@@ -86,7 +86,7 @@ export function errorText(err: McpError): string {
     }
     case 'QUOTA_EXCEEDED': {
       const usage = typeof d['used'] === 'number' && typeof d['limit'] === 'number' ? ` (${String(d['used'])}/${String(d['limit'])} used today)` : '';
-      return `QUOTA_EXCEEDED: The daily MCP quota for this account is used up${usage}. It resets at ${quotaResetAt(d['resetAt'])}. Tell the user and wait until then.`;
+      return `QUOTA_EXCEEDED: The daily MCP quota for this account is used up${usage}. It resets at ${quotaResetAt(d['resetAt'])}. Tell the user they can wait until then, or upgrade the subscription (Plus or Pro) for a higher daily quota.`;
     }
     case 'TASK_NOT_FOUND': {
       const id = typeof d['queryId'] === 'string' ? ` "${String(d['queryId'])}"` : '';
