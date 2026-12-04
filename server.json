@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.clianywhere/clianywhere-mcp",
+  "name": "io.github.CLIAnywhere/clianywhere-mcp",
   "title": "CLIAnywhere",
   "description": "Run shell commands on your CLIAnywhere PCs from any MCP client, end-to-end encrypted.",
   "repository": {
@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://www.clianywhere.com/",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "clianywhere-mcp",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "transport": {
         "type": "stdio"
       }
