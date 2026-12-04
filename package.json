@@ -1,7 +1,7 @@
 {
   "name": "clianywhere-mcp",
     "mcpName": "io.github.CLIAnywhere/clianywhere-mcp",
-  "version": "1.0.4
+  "version": "1.0.4",
   "description": "Run shell commands on your own Windows, macOS and Linux PCs from Claude Code, Claude Desktop, Cursor, Codex, OpenClaw and other MCP clients — end-to-end encrypted (SPAKE2 + AES-256-GCM), no port forwarding",
   "license": "BUSL-1.1",
   "keywords": [
