@@ -1,19 +1,27 @@
 {
   "name": "clianywhere-mcp",
   "version": "1.0.2",
-  "description": "MCP server that runs commands on your CLIAnywhere devices from any MCP client",
+  "description": "Run shell commands on your own Windows, macOS and Linux PCs from Claude Code, Claude Desktop, Cursor, Codex, OpenClaw and other MCP clients — end-to-end encrypted (SPAKE2 + AES-256-GCM), no port forwarding",
   "license": "BUSL-1.1",
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "clianywhere",
-    "remote-execution"
+    "remote-execution",
+    "remote-terminal",
+    "stdio",
+    "claude-code",
+    "cursor",
+    "openclaw",
+    "grok-bot",
+    "meta-muse"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CLIAnywhere/mcp.git"
   },
-  "homepage": "https://github.com/CLIAnywhere/mcp#readme",
+  "homepage": "https://www.clianywhere.com/guides/mcp-server/",
   "bugs": {
     "url": "https://github.com/CLIAnywhere/mcp/issues"
   },

@@ -1,8 +1,17 @@
 # clianywhere-mcp
 
-An MCP server that lets any MCP client (Claude Code, Cursor, and others) run commands on your CLIAnywhere devices.
+An official **stdio** Model Context Protocol (MCP) server for **[CLIAnywhere](https://www.clianywhere.com/)** that lets AI assistants and personal bots — including **Claude Desktop / Cowork / Code**, **xAI Grok Bot**, **Meta Muse & Muse Code**, **OpenAI Codex CLI & Agents SDK**, **OpenClaw**, **Cursor**, and **Gemini CLI** — run commands on your bound **Windows, macOS, and Linux** computers without port forwarding.
 
-On the wire the MCP server is a "second app": it connects through the relay and is end-to-end encrypted with the daemon (SPAKE2 handshake + AES-256-GCM), so the relay only ever sees ciphertext. Commands do not go through a PTY. The daemon runs them directly, writes the output to a temporary file, and the MCP server reads it back in chunks, by offset.
+**Links:** [MCP Guide & 1-Click AI Setup Prompt](https://www.clianywhere.com/guides/mcp-server/) ·
+[Website](https://www.clianywhere.com/) ·
+[Host Daemon (`clianywhere_daemon`)](https://github.com/CLIAnywhere/clianywhere_daemon) ·
+[npm](https://www.npmjs.com/package/clianywhere-mcp) ·
+[Downloads](https://www.clianywhere.com/download-app) ·
+[llms.txt](https://www.clianywhere.com/llms.txt)
+
+On the wire the MCP server is a "second app": it connects outbound through the CLIAnywhere relay and is end-to-end encrypted with the host daemon (**SPAKE2 handshake + AES-256-GCM**), so the relay only ever sees ciphertext. Because it connects outbound, it works both on your local computer and inside cloud-VM personal bots (such as **xAI Grok Bot** and **Meta Muse**) that support stdio MCP. Commands do not go through a PTY: the daemon executes them directly, writes merged output to a temporary file, and the MCP server reads it back in chunks by byte offset.
+
+> **Fastest setup:** Copy our ready-made 6-step AI setup prompt from [clianywhere.com/#mcp-setup](https://www.clianywhere.com/#mcp-setup) (or the [MCP Server Guide](https://www.clianywhere.com/guides/mcp-server/)) and paste it directly to your AI assistant — it checks Node.js 22+, generates your QR sign-in link, configures the MCP server, and verifies connectivity with `list_devices`.
 
 ## Requirements
 
@@ -72,6 +81,23 @@ claude mcp add clianywhere -- npx -y clianywhere-mcp
 ```
 
 The MCP server talks over stdio, and stdout carries nothing but protocol data. Logging is off by default; add `--verbose` (or set `CLIAW_MCP_DEBUG=1`) to write logs to stderr.
+
+### Client-specific quick configs
+
+- **xAI Grok Bot (inside its persistent cloud VM):**
+  ```bash
+  grok mcp add clianywhere -- npx -y clianywhere-mcp
+  ```
+  Or in `~/.grok/config.toml`:
+  ```toml
+  [mcp_servers.clianywhere]
+  command = "npx"
+  args = ["-y", "clianywhere-mcp"]
+  ```
+- **Meta Muse & Muse Code:** Paste the [AI setup prompt](https://www.clianywhere.com/guides/mcp-server/#ai-setup) directly in Meta Muse's cloud VM, or add `clianywhere` under `"mcp_servers"` in `~/.config/muse/settings.json` for Muse Code.
+- **Claude Desktop / Cowork, OpenAI Codex CLI, OpenClaw, Cursor, Windsurf, Cline, Gemini CLI:** Use the standard `mcpServers` JSON block above (or `MCPServerStdio` in the OpenAI Agents SDK).
+
+See the full personal AI bot compatibility matrix and error code reference at [clianywhere.com/guides/mcp-server/](https://www.clianywhere.com/guides/mcp-server/).
 
 ## Tools
 
